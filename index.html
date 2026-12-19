@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ЧЕРТА — барбершоп</title>
+  <meta name="description" content="Барбершоп ЧЕРТА. Стрижки, борода, бритьё. Запись онлайн.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@500;600&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,500;0,6..12,600;1,6..12,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header" id="top">
+    <div class="header__bar">
+      <a class="logo" href="#top">ЧЕРТА</a>
+      <nav class="nav" aria-label="Разделы">
+        <a href="#services">Услуги</a>
+        <a href="#booking">Запись</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+    <div class="header__hero">
+      <p class="eyebrow">Барбершоп · с 2016</p>
+      <h1>ЧЕРТА</h1>
+      <p class="lead">Стрижка, борода и спокойная работа без лишнего. Один мастер на кресло, без очереди у зеркала.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="section__head">
+        <p class="eyebrow">Меню</p>
+        <h2 id="services-title">Услуги</h2>
+      </div>
+      <ul class="menu">
+        <li>
+          <div>
+            <p class="menu__name">Мужская стрижка</p>
+            <p class="menu__note">Форма, длина, укладка</p>
+          </div>
+          <p class="menu__price">1 800 ₽</p>
+        </li>
+        <li>
+          <div>
+            <p class="menu__name">Стрижка машинкой</p>
+            <p class="menu__note">Одна длина или fade</p>
+          </div>
+          <p class="menu__price">1 200 ₽</p>
+        </li>
+        <li>
+          <div>
+            <p class="menu__name">Стрижка и борода</p>
+            <p class="menu__note">Комплекс за один визит</p>
+          </div>
+          <p class="menu__price">2 600 ₽</p>
+        </li>
+        <li>
+          <div>
+            <p class="menu__name">Моделирование бороды</p>
+            <p class="menu__note">Контур, ножницы, опасная бритва</p>
+          </div>
+          <p class="menu__price">1 100 ₽</p>
+        </li>
+        <li>
+          <div>
+            <p class="menu__name">Королевское бритьё</p>
+            <p class="menu__note">Горячее полотенце и опасная бритва</p>
+          </div>
+          <p class="menu__price">1 600 ₽</p>
+        </li>
+        <li>
+          <div>
+            <p class="menu__name">Детская стрижка</p>
+            <p class="menu__note">До 12 лет</p>
+          </div>
+          <p class="menu__price">1 000 ₽</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" id="booking" aria-labelledby="booking-title">
+      <div class="section__head">
+        <p class="eyebrow">Визит</p>
+        <h2 id="booking-title">Запись</h2>
+        <p class="section__text">Оставьте имя и телефон. Администратор перезвонит и подтвердит время.</p>
+      </div>
+      <form class="form" id="book-form" novalidate>
+        <label class="field">
+          <span>Имя</span>
+          <input type="text" name="name" autocomplete="name" required maxlength="60" placeholder="Как к вам обращаться">
+        </label>
+        <label class="field">
+          <span>Телефон</span>
+          <input type="tel" name="phone" autocomplete="tel" required inputmode="tel" placeholder="+7 900 000-00-00">
+        </label>
+        <p class="form__error" id="form-error" hidden>Укажите имя и телефон.</p>
+        <button type="submit">Отправить заявку</button>
+        <p class="form__ok" id="form-ok" hidden role="status">Заявка принята. Мы перезвоним в ближайшее время.</p>
+      </form>
+    </section>
+
+    <section class="section" id="contacts" aria-labelledby="contacts-title">
+      <div class="section__head">
+        <p class="eyebrow">Где мы</p>
+        <h2 id="contacts-title">Контакты</h2>
+      </div>
+      <dl class="contacts">
+        <div>
+          <dt>Адрес</dt>
+          <dd>ул. Кирова, 18<br>Новосибирск</dd>
+        </div>
+        <div>
+          <dt>Телефон</dt>
+          <dd><a href="tel:+73831234567">+7 383 123-45-67</a></dd>
+        </div>
+        <div>
+          <dt>Часы</dt>
+          <dd>Ежедневно 10:00–22:00</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>ЧЕРТА</p>
+    <a href="#top">Наверх</a>
+  </footer>
+
+  <script>
+    const form = document.getElementById("book-form");
+    const error = document.getElementById("form-error");
+    const ok = document.getElementById("form-ok");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get("name") || "").trim();
+      const phone = String(data.get("phone") || "").trim();
+      const digits = phone.replace(/\D/g, "");
+
+      if (name.length < 2 || digits.length < 10) {
+        error.hidden = false;
+        ok.hidden = true;
+        return;
+      }
+
+      error.hidden = true;
+      ok.hidden = false;
+      form.reset();
+    });
+  </script>
+</body>
+</html>
