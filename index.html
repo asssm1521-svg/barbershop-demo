@@ -128,11 +128,14 @@
   </footer>
 
   <script>
+    const WORKER_URL = "https://cherta-form.asssm1521.workers.dev";
+
     const form = document.getElementById("book-form");
     const error = document.getElementById("form-error");
     const ok = document.getElementById("form-ok");
+    const button = form.querySelector("button[type=submit]");
 
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
       const data = new FormData(form);
       const name = String(data.get("name") || "").trim();
@@ -140,14 +143,31 @@
       const digits = phone.replace(/\D/g, "");
 
       if (name.length < 2 || digits.length < 10) {
+        error.textContent = "Укажите имя и телефон.";
         error.hidden = false;
         ok.hidden = true;
         return;
       }
 
       error.hidden = true;
-      ok.hidden = false;
-      form.reset();
+      ok.hidden = true;
+      button.disabled = true;
+
+      try {
+        const response = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, phone }),
+        });
+        if (!response.ok) throw new Error("Bad status " + response.status);
+        ok.hidden = false;
+        form.reset();
+      } catch (err) {
+        error.textContent = "Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам.";
+        error.hidden = false;
+      } finally {
+        button.disabled = false;
+      }
     });
   </script>
 </body>
