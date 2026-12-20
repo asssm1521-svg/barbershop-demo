@@ -2,6 +2,8 @@
 
 Лендинг с услугами, ценами и формой записи. HTML/CSS. Учебный проект.
 
+Заявки с формы приходят владельцу в Telegram (Cloudflare Workers).
+
 Живая версия: https://asssm1521-svg.github.io/barbershop-demo/
 
 
