@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ЧЕРТА — барбершоп</title>
-  <meta name="description" content="Барбершоп ЧЕРТА. Стрижки, борода, бритьё. Запись онлайн.">
+  <title>Барбершоп</title>
+  <meta name="description" content="">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@500;600&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,500;0,6..12,600;1,6..12,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <p class="demo-banner" id="demo-banner" role="note" hidden>Демо-проект: адрес, телефон и цены вымышленные</p>
+  <div class="pole" aria-hidden="true"></div>
+
   <header class="header" id="top">
     <div class="header__bar">
-      <a class="logo" href="#top">ЧЕРТА</a>
+      <a class="logo" href="#top" id="logo"></a>
       <nav class="nav" aria-label="Разделы">
         <a href="#services">Услуги</a>
         <a href="#booking">Запись</a>
@@ -21,9 +24,9 @@
       </nav>
     </div>
     <div class="header__hero">
-      <p class="eyebrow">Барбершоп · с 2016</p>
-      <h1>ЧЕРТА</h1>
-      <p class="lead">Стрижка, борода и спокойная работа без лишнего. Один мастер на кресло, без очереди у зеркала.</p>
+      <p class="eyebrow" id="tagline"></p>
+      <h1 id="brand"></h1>
+      <p class="lead" id="lead"></p>
     </div>
   </header>
 
@@ -33,57 +36,22 @@
         <p class="eyebrow">Меню</p>
         <h2 id="services-title">Услуги</h2>
       </div>
-      <ul class="menu">
-        <li>
-          <div>
-            <p class="menu__name">Мужская стрижка</p>
-            <p class="menu__note">Форма, длина, укладка</p>
-          </div>
-          <p class="menu__price">1 800 ₽</p>
-        </li>
-        <li>
-          <div>
-            <p class="menu__name">Стрижка машинкой</p>
-            <p class="menu__note">Одна длина или fade</p>
-          </div>
-          <p class="menu__price">1 200 ₽</p>
-        </li>
-        <li>
-          <div>
-            <p class="menu__name">Стрижка и борода</p>
-            <p class="menu__note">Комплекс за один визит</p>
-          </div>
-          <p class="menu__price">2 600 ₽</p>
-        </li>
-        <li>
-          <div>
-            <p class="menu__name">Моделирование бороды</p>
-            <p class="menu__note">Контур, ножницы, опасная бритва</p>
-          </div>
-          <p class="menu__price">1 100 ₽</p>
-        </li>
-        <li>
-          <div>
-            <p class="menu__name">Королевское бритьё</p>
-            <p class="menu__note">Горячее полотенце и опасная бритва</p>
-          </div>
-          <p class="menu__price">1 600 ₽</p>
-        </li>
-        <li>
-          <div>
-            <p class="menu__name">Детская стрижка</p>
-            <p class="menu__note">До 12 лет</p>
-          </div>
-          <p class="menu__price">1 000 ₽</p>
-        </li>
-      </ul>
+      <ul class="menu" id="menu"></ul>
+    </section>
+
+    <section class="section" id="gallery" aria-labelledby="gallery-title" hidden>
+      <div class="section__head">
+        <p class="eyebrow">Работы</p>
+        <h2 id="gallery-title">Фото</h2>
+      </div>
+      <ul class="gallery" id="gallery-list"></ul>
     </section>
 
     <section class="section" id="booking" aria-labelledby="booking-title">
       <div class="section__head">
         <p class="eyebrow">Визит</p>
         <h2 id="booking-title">Запись</h2>
-        <p class="section__text">Оставьте имя и телефон. Администратор перезвонит и подтвердит время.</p>
+        <p class="section__text" id="booking-text"></p>
       </div>
       <form class="form" id="book-form" novalidate>
         <label class="field">
@@ -94,9 +62,11 @@
           <span>Телефон</span>
           <input type="tel" name="phone" autocomplete="tel" required inputmode="tel" placeholder="+7 900 000-00-00">
         </label>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="form__consent" id="form-consent"></p>
         <p class="form__error" id="form-error" hidden>Укажите имя и телефон.</p>
         <button type="submit">Отправить заявку</button>
-        <p class="form__ok" id="form-ok" hidden role="status">Заявка принята. Мы перезвоним в ближайшее время.</p>
+        <p class="form__ok" id="form-ok" hidden role="status"></p>
       </form>
     </section>
 
@@ -105,70 +75,213 @@
         <p class="eyebrow">Где мы</p>
         <h2 id="contacts-title">Контакты</h2>
       </div>
-      <dl class="contacts">
-        <div>
-          <dt>Адрес</dt>
-          <dd>ул. Кирова, 18<br>Новосибирск</dd>
-        </div>
-        <div>
-          <dt>Телефон</dt>
-          <dd><a href="tel:+73831234567">+7 383 123-45-67</a></dd>
-        </div>
-        <div>
-          <dt>Часы</dt>
-          <dd>Ежедневно 10:00–22:00</dd>
-        </div>
-      </dl>
+      <dl class="contacts" id="contacts-list"></dl>
     </section>
   </main>
 
   <footer class="footer">
-    <p>ЧЕРТА</p>
+    <p id="footer-brand"></p>
     <a href="#top">Наверх</a>
   </footer>
 
+  <noscript>Для работы сайта включите JavaScript.</noscript>
+
+  <script src="config.js"></script>
   <script>
-    const WORKER_URL = "https://cherta-form.asssm1521.workers.dev";
+    (function () {
+      "use strict";
+      var S = window.SITE || {};
+      document.documentElement.classList.add("js");
+      var $ = function (id) { return document.getElementById(id); };
+      var setText = function (el, value) { el.textContent = value == null ? "" : String(value); };
 
-    const form = document.getElementById("book-form");
-    const error = document.getElementById("form-error");
-    const ok = document.getElementById("form-ok");
-    const button = form.querySelector("button[type=submit]");
+      // --- Общие данные ---
+      var brand = S.brand || "Название";
+      document.title = brand + (S.businessType ? " — " + S.businessType : "");
+      var meta = document.querySelector('meta[name="description"]');
+      if (meta && S.description) meta.setAttribute("content", S.description);
+      if (S.accent) document.documentElement.style.setProperty("--accent", S.accent);
+      if (S.demo) $("demo-banner").hidden = false;
 
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const data = new FormData(form);
-      const name = String(data.get("name") || "").trim();
-      const phone = String(data.get("phone") || "").trim();
-      const digits = phone.replace(/\D/g, "");
+      setText($("logo"), brand);
+      setText($("brand"), brand);
+      setText($("footer-brand"), brand);
+      setText($("tagline"), S.tagline);
+      setText($("lead"), S.lead);
+      setText($("booking-text"), S.bookingText || "Оставьте имя и телефон. Администратор перезвонит и подтвердит время.");
 
-      if (name.length < 2 || digits.length < 10) {
-        error.textContent = "Укажите имя и телефон.";
-        error.hidden = false;
-        ok.hidden = true;
-        return;
+      // Длинные названия делаем чуть меньше, чтобы не вылезали за экран
+      var h1 = $("brand");
+      if (brand.length > 12) h1.style.fontSize = "clamp(2.2rem, 9vw, 4rem)";
+      else if (brand.length > 7) h1.style.fontSize = "clamp(3rem, 12vw, 5.5rem)";
+
+      // --- Услуги ---
+      var ICONS = {
+        scissors: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1L20 20M8.1 15.9L20 4"/>',
+        comb: '<rect x="3" y="5" width="18" height="6" rx="1.5"/><path d="M6 11v7M9.5 11v7M13 11v7M16.5 11v7"/>',
+        razor: '<path d="M3 19h11"/><path d="M14 19l6-10-3.5-2-6 8"/><path d="M7 15l3 4"/>',
+        kid: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14c1 1.5 2 2 3.5 2s2.5-.5 3.5-2M9 9.5h.01M15 9.5h.01"/>'
+      };
+      function makeIcon(key) {
+        if (!ICONS[key]) return null;
+        var ns = "http://www.w3.org/2000/svg";
+        var svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "1.6");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("class", "menu__icon");
+        svg.setAttribute("aria-hidden", "true");
+        svg.innerHTML = ICONS[key];
+        return svg;
       }
 
-      error.hidden = true;
-      ok.hidden = true;
-      button.disabled = true;
+      var menu = $("menu");
+      (S.services || []).forEach(function (item) {
+        var li = document.createElement("li");
+        var main = document.createElement("div");
+        main.className = "menu__main";
+        var icon = makeIcon(item.icon);
+        if (icon) main.appendChild(icon);
+        var left = document.createElement("div");
+        var name = document.createElement("p");
+        name.className = "menu__name";
+        setText(name, item.name);
+        left.appendChild(name);
+        if (item.note) {
+          var note = document.createElement("p");
+          note.className = "menu__note";
+          setText(note, item.note);
+          left.appendChild(note);
+        }
+        main.appendChild(left);
+        var price = document.createElement("p");
+        price.className = "menu__price";
+        setText(price, item.price);
+        li.appendChild(main);
+        li.appendChild(price);
+        menu.appendChild(li);
+      });
 
-      try {
-        const response = await fetch(WORKER_URL, {
+      // --- Фото вверху и галерея ---
+      if (S.heroImage) {
+        var header = document.getElementById("top");
+        header.style.backgroundImage = "linear-gradient(180deg, rgba(12,12,12,0.55), #0c0c0c), url('" + String(S.heroImage).replace(/'/g, "%27") + "')";
+      }
+      if (S.gallery && S.gallery.length) {
+        var list = $("gallery-list");
+        S.gallery.forEach(function (photo) {
+          var li = document.createElement("li");
+          li.className = "gallery__item";
+          var img = document.createElement("img");
+          img.loading = "lazy";
+          img.src = photo.src;
+          img.alt = photo.alt || "";
+          li.appendChild(img);
+          list.appendChild(li);
+        });
+        $("gallery").hidden = false;
+        var nav = document.querySelector(".nav");
+        var link = document.createElement("a");
+        link.href = "#gallery";
+        setText(link, "Фото");
+        nav.insertBefore(link, nav.children[1]);
+      }
+
+      // --- Контакты ---
+      var contacts = $("contacts-list");
+      function addContact(label, fill) {
+        var wrap = document.createElement("div");
+        var dt = document.createElement("dt");
+        var dd = document.createElement("dd");
+        setText(dt, label);
+        fill(dd);
+        wrap.appendChild(dt);
+        wrap.appendChild(dd);
+        contacts.appendChild(wrap);
+      }
+      var address = Array.isArray(S.address) ? S.address : (S.address ? [S.address] : []);
+      if (address.length) {
+        addContact("Адрес", function (dd) {
+          address.forEach(function (line, i) {
+            if (i) dd.appendChild(document.createElement("br"));
+            dd.appendChild(document.createTextNode(line));
+          });
+        });
+      }
+      if (S.phone) {
+        addContact("Телефон", function (dd) {
+          var a = document.createElement("a");
+          a.href = "tel:" + String(S.phone).replace(/[^\d+]/g, "");
+          setText(a, S.phone);
+          dd.appendChild(a);
+        });
+      }
+      if (S.hours) addContact("Часы", function (dd) { setText(dd, S.hours); });
+
+      // --- Форма записи ---
+      var form = $("book-form");
+      var error = $("form-error");
+      var ok = $("form-ok");
+      var button = form.querySelector("button[type=submit]");
+      setText($("form-consent"), S.consentText || "Нажимая кнопку, вы соглашаетесь на обработку персональных данных.");
+      setText(ok, S.successText || "Заявка принята. Мы перезвоним в ближайшее время.");
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var data = new FormData(form);
+        var name = String(data.get("name") || "").trim();
+        var phone = String(data.get("phone") || "").trim();
+        var digits = phone.replace(/\D/g, "");
+
+        if (name.length < 2 || digits.length < 10) {
+          setText(error, "Укажите имя и телефон.");
+          error.hidden = false;
+          ok.hidden = true;
+          return;
+        }
+        if (!S.workerUrl) {
+          setText(error, "Форма пока не подключена.");
+          error.hidden = false;
+          ok.hidden = true;
+          return;
+        }
+
+        error.hidden = true;
+        ok.hidden = true;
+        button.disabled = true;
+
+        fetch(S.workerUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name, phone }),
+          body: JSON.stringify({ name: name, phone: phone, website: String(data.get("website") || "") })
+        }).then(function (response) {
+          if (!response.ok) throw new Error("Bad status " + response.status);
+          ok.hidden = false;
+          form.reset();
+        }).catch(function () {
+          setText(error, "Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам.");
+          error.hidden = false;
+        }).then(function () {
+          button.disabled = false;
         });
-        if (!response.ok) throw new Error("Bad status " + response.status);
-        ok.hidden = false;
-        form.reset();
-      } catch (err) {
-        error.textContent = "Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам.";
-        error.hidden = false;
-      } finally {
-        button.disabled = false;
+      });
+
+      // --- Плавное появление блоков при прокрутке ---
+      var items = document.querySelectorAll(".section__head, .menu li, .gallery__item, .form, .contacts > div");
+      var show = function (el) { el.classList.add("is-in"); };
+      items.forEach(function (el, i) { el.classList.add("reveal"); el.style.transitionDelay = (i % 5) * 60 + "ms"; });
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        items.forEach(function (el) { io.observe(el); });
+      } else {
+        items.forEach(show);
       }
-    });
+    })();
   </script>
 </body>
 </html>
