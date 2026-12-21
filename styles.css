@@ -384,3 +384,61 @@ button:hover { transform: translateY(-1px); }
 
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .form__consent { margin: 0; color: var(--muted); font-size: 0.8rem; line-height: 1.5; }
+
+/* ---------- Объёмный барберский столб ---------- */
+.header__hero { position: relative; }
+
+.pole3d {
+  --p: 52px;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 52px;
+  height: 210px;
+  margin-top: -105px;
+  filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.55));
+}
+
+.pole3d__tube {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background-color: var(--ink);
+  background-image: linear-gradient(45deg, var(--accent) 25%, transparent 25%, transparent 50%, var(--accent) 50%, var(--accent) 75%, transparent 75%, transparent);
+  background-size: var(--p) var(--p);
+  animation: pole-spin 2.4s linear infinite;
+}
+
+.pole3d__tube::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.05) 24%, rgba(255, 255, 255, 0.35) 38%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+.pole3d__cap {
+  position: absolute;
+  left: -5px;
+  right: -5px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 35% 30%, #f6e3b0, var(--accent) 45%, #6f5526 100%);
+  z-index: 1;
+}
+.pole3d__cap--top { top: -10px; }
+.pole3d__cap--bottom { bottom: -10px; }
+
+@keyframes pole-spin { to { background-position: 0 var(--p); } }
+
+@media (max-width: 640px) {
+  .header__hero { padding-right: 3rem; }
+  .pole3d { --p: 34px; width: 34px; height: 150px; margin-top: -75px; }
+  .pole3d__cap { height: 14px; left: -3px; right: -3px; }
+  .pole3d__cap--top { top: -7px; }
+  .pole3d__cap--bottom { bottom: -7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pole3d__tube { animation: none; }
+}

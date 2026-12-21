@@ -27,6 +27,11 @@
       <p class="eyebrow" id="tagline"></p>
       <h1 id="brand"></h1>
       <p class="lead" id="lead"></p>
+      <div class="pole3d" id="pole3d" aria-hidden="true" hidden>
+        <span class="pole3d__cap pole3d__cap--top"></span>
+        <span class="pole3d__tube"></span>
+        <span class="pole3d__cap pole3d__cap--bottom"></span>
+      </div>
     </div>
   </header>
 
@@ -102,6 +107,7 @@
       if (meta && S.description) meta.setAttribute("content", S.description);
       if (S.accent) document.documentElement.style.setProperty("--accent", S.accent);
       if (S.demo) $("demo-banner").hidden = false;
+      if (S.decoration === "pole") $("pole3d").hidden = false;
 
       setText($("logo"), brand);
       setText($("brand"), brand);
