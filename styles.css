@@ -442,3 +442,81 @@ button:hover { transform: translateY(-1px); }
 @media (prefers-reduced-motion: reduce) {
   .pole3d__tube { animation: none; }
 }
+
+/* ---------- Выбор услуги и времени ---------- */
+.field select,
+.field input[type="date"] {
+  width: 100%;
+  padding: 0.9rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color-scheme: dark;
+}
+.field select { cursor: pointer; }
+.field select option { background: #141312; color: var(--ink); }
+.field select:focus,
+.field input[type="date"]:focus { outline: none; border-bottom-color: var(--accent); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+
+/* ---------- Кнопки связи и закреплённая кнопка ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.9rem 1.3rem;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.btn:hover, .btn:focus-visible { background: transparent; color: var(--ink); }
+.btn--ghost { background: transparent; color: var(--ink); border-color: #4a4640; }
+.btn--ghost:hover, .btn--ghost:focus-visible { border-color: var(--ink); }
+
+.quick { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.75rem; }
+
+.sticky {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 20;
+  display: flex;
+  gap: 0.5rem;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.sticky .btn { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
+.sticky .btn--ghost { display: none; background: var(--bg); }
+.sticky.is-hidden { opacity: 0; transform: translateY(12px); pointer-events: none; }
+
+@media (max-width: 640px) {
+  body { padding-bottom: 4.6rem; }
+  .sticky {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 0.6rem var(--pad);
+    background: rgba(12, 12, 12, 0.94);
+    border-top: 1px solid var(--line);
+  }
+  .sticky .btn { flex: 1; box-shadow: none; }
+  .sticky .btn--ghost { display: inline-block; }
+}
+
+@media (max-width: 420px) {
+  .field-row { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticky, .btn { transition: none; }
+}

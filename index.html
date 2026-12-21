@@ -27,6 +27,7 @@
       <p class="eyebrow" id="tagline"></p>
       <h1 id="brand"></h1>
       <p class="lead" id="lead"></p>
+      <div class="quick" id="quick-hero"></div>
       <div class="pole3d" id="pole3d" aria-hidden="true" hidden>
         <span class="pole3d__cap pole3d__cap--top"></span>
         <span class="pole3d__tube"></span>
@@ -67,6 +68,24 @@
           <span>Телефон</span>
           <input type="tel" name="phone" autocomplete="tel" required inputmode="tel" placeholder="+7 900 000-00-00">
         </label>
+        <label class="field" id="service-field">
+          <span>Услуга</span>
+          <select name="service" id="service" required>
+            <option value="" disabled selected>Выберите услугу</option>
+          </select>
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Дата</span>
+            <input type="date" name="date" id="date" required>
+          </label>
+          <label class="field" id="time-field">
+            <span>Время</span>
+            <select name="time" id="time">
+              <option value="">Любое</option>
+            </select>
+          </label>
+        </div>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="form__consent" id="form-consent"></p>
         <p class="form__error" id="form-error" hidden>Укажите имя и телефон.</p>
@@ -81,6 +100,7 @@
         <h2 id="contacts-title">Контакты</h2>
       </div>
       <dl class="contacts" id="contacts-list"></dl>
+      <div class="quick" id="quick-contacts"></div>
     </section>
   </main>
 
@@ -88,6 +108,11 @@
     <p id="footer-brand"></p>
     <a href="#top">Наверх</a>
   </footer>
+
+  <div class="sticky" id="sticky">
+    <a class="btn" href="#booking">Записаться</a>
+    <a class="btn btn--ghost" id="sticky-call" href="#" hidden>Позвонить</a>
+  </div>
 
   <noscript>Для работы сайта включите JavaScript.</noscript>
 
@@ -227,6 +252,40 @@
       }
       if (S.hours) addContact("Часы", function (dd) { setText(dd, S.hours); });
 
+      // --- Кнопки связи и закреплённая кнопка ---
+      var tel = S.phone ? "tel:" + String(S.phone).replace(/[^\d+]/g, "") : "";
+      var tg = S.telegram ? "https://t.me/" + String(S.telegram).replace(/^@/, "") : "";
+      var wa = S.whatsapp ? "https://wa.me/" + String(S.whatsapp).replace(/\D/g, "") : "";
+      var route = address.length ? "https://yandex.ru/maps/?text=" + encodeURIComponent(address.join(", ")) : "";
+
+      function addBtn(box, label, href, ghost, external) {
+        var a = document.createElement("a");
+        a.className = "btn" + (ghost ? " btn--ghost" : "");
+        a.href = href;
+        setText(a, label);
+        if (external) { a.target = "_blank"; a.rel = "noopener"; }
+        box.appendChild(a);
+      }
+      var heroBox = $("quick-hero");
+      addBtn(heroBox, "Записаться", "#booking", false, false);
+      if (tel) addBtn(heroBox, "Позвонить", tel, true, false);
+
+      var contactsBox = $("quick-contacts");
+      if (tel) addBtn(contactsBox, "Позвонить", tel, true, false);
+      if (tg) addBtn(contactsBox, "Telegram", tg, true, true);
+      if (wa) addBtn(contactsBox, "WhatsApp", wa, true, true);
+      if (route) addBtn(contactsBox, "Маршрут", route, true, true);
+      if (!contactsBox.children.length) contactsBox.hidden = true;
+
+      var sticky = $("sticky");
+      if (tel) { var call = $("sticky-call"); call.href = tel; call.hidden = false; }
+      if ("IntersectionObserver" in window) {
+        // Когда форма записи на экране, закреплённая кнопка не нужна
+        new IntersectionObserver(function (entries) {
+          sticky.classList.toggle("is-hidden", entries[0].isIntersecting);
+        }, { threshold: 0.2 }).observe($("booking"));
+      }
+
       // --- Форма записи ---
       var form = $("book-form");
       var error = $("form-error");
@@ -235,15 +294,52 @@
       setText($("form-consent"), S.consentText || "Нажимая кнопку, вы соглашаетесь на обработку персональных данных.");
       setText(ok, S.successText || "Заявка принята. Мы перезвоним в ближайшее время.");
 
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      function iso(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+
+      var serviceSelect = $("service");
+      (S.services || []).forEach(function (item) {
+        var o = document.createElement("option");
+        o.value = item.name;
+        setText(o, item.name + (item.price ? " — " + item.price : ""));
+        serviceSelect.appendChild(o);
+      });
+      if (!(S.services && S.services.length)) $("service-field").hidden = true;
+
+      var dateInput = $("date");
+      var today = new Date();
+      dateInput.min = iso(today);
+      dateInput.max = iso(new Date(today.getTime() + 90 * 86400000));
+
+      var timeSelect = $("time");
+      var B = S.booking;
+      if (B && B.from && B.to) {
+        var toMin = function (s) { var p = String(s).split(":"); return (+p[0]) * 60 + (+p[1] || 0); };
+        var step = +B.stepMinutes || 60;
+        for (var t = toMin(B.from); t <= toMin(B.to); t += step) {
+          var label = pad(Math.floor(t / 60)) + ":" + pad(t % 60);
+          var opt = document.createElement("option");
+          opt.value = label;
+          setText(opt, label);
+          timeSelect.appendChild(opt);
+        }
+      } else {
+        $("time-field").hidden = true;
+      }
+
       form.addEventListener("submit", function (event) {
         event.preventDefault();
         var data = new FormData(form);
         var name = String(data.get("name") || "").trim();
         var phone = String(data.get("phone") || "").trim();
         var digits = phone.replace(/\D/g, "");
+        var service = String(data.get("service") || "");
+        var date = String(data.get("date") || "");
+        var time = String(data.get("time") || "");
+        var needService = !$("service-field").hidden;
 
-        if (name.length < 2 || digits.length < 10) {
-          setText(error, "Укажите имя и телефон.");
+        if (name.length < 2 || digits.length < 10 || (needService && !service) || !date || date < dateInput.min) {
+          setText(error, "Заполните имя, телефон, услугу и дату.");
           error.hidden = false;
           ok.hidden = true;
           return;
@@ -262,7 +358,7 @@
         fetch(S.workerUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name: name, phone: phone, website: String(data.get("website") || "") })
+          body: JSON.stringify({ name: name, phone: phone, service: service, date: date, time: time, website: String(data.get("website") || "") })
         }).then(function (response) {
           if (!response.ok) throw new Error("Bad status " + response.status);
           ok.hidden = false;
