@@ -623,3 +623,20 @@ button:hover { transform: translateY(-1px); }
 .legal-page h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; }
 .legal-page h2 { font-size: 1.5rem; margin-top: 2rem; }
 .legal-page p, .legal-page li { color: var(--muted); }
+
+.field textarea {
+  width: 100%;
+  padding: 0.9rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  resize: vertical;
+}
+.field textarea::placeholder { color: #8c867d; }
+.field textarea:focus { outline: none; border-bottom-color: var(--accent); }

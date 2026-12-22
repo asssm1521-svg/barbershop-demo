@@ -18,9 +18,9 @@
     <div class="header__bar">
       <a class="logo" href="#top" id="logo"></a>
       <nav class="nav" aria-label="Разделы">
-        <a href="#services">Услуги</a>
-        <a href="#booking">Запись</a>
-        <a href="#contacts">Контакты</a>
+        <a href="#services" data-l="nav-services">Услуги</a>
+        <a href="#booking" data-l="nav-booking">Запись</a>
+        <a href="#contacts" data-l="nav-contacts">Контакты</a>
       </nav>
     </div>
     <div class="header__hero">
@@ -40,8 +40,8 @@
   <main>
     <section class="section" id="services" aria-labelledby="services-title">
       <div class="section__head">
-        <p class="eyebrow">Меню</p>
-        <h2 id="services-title">Услуги</h2>
+        <p class="eyebrow" data-l="services-eyebrow">Меню</p>
+        <h2 id="services-title" data-l="services-title">Услуги</h2>
       </div>
       <ul class="menu" id="menu"></ul>
     </section>
@@ -56,8 +56,8 @@
 
     <section class="section" id="gallery" aria-labelledby="gallery-title" hidden>
       <div class="section__head">
-        <p class="eyebrow">Работы</p>
-        <h2 id="gallery-title">Фото</h2>
+        <p class="eyebrow" data-l="gallery-eyebrow">Работы</p>
+        <h2 id="gallery-title" data-l="gallery-title">Фото</h2>
       </div>
       <ul class="gallery" id="gallery-list"></ul>
     </section>
@@ -72,8 +72,8 @@
 
     <section class="section" id="booking" aria-labelledby="booking-title">
       <div class="section__head">
-        <p class="eyebrow">Визит</p>
-        <h2 id="booking-title">Запись</h2>
+        <p class="eyebrow" data-l="booking-eyebrow">Визит</p>
+        <h2 id="booking-title" data-l="booking-title">Запись</h2>
         <p class="section__text" id="booking-text"></p>
       </div>
       <form class="form" id="book-form" novalidate>
@@ -86,9 +86,9 @@
           <input type="tel" name="phone" autocomplete="tel" required inputmode="tel" placeholder="+7 900 000-00-00">
         </label>
         <label class="field" id="service-field">
-          <span>Услуга</span>
+          <span data-l="service-label">Услуга</span>
           <select name="service" id="service" required>
-            <option value="" disabled selected>Выберите услугу</option>
+            <option value="" disabled selected data-l="service-placeholder">Выберите услугу</option>
           </select>
         </label>
         <label class="field" id="master-field" hidden>
@@ -99,28 +99,32 @@
         </label>
         <div class="field-row">
           <label class="field">
-            <span>Дата</span>
+            <span data-l="date-label">Дата</span>
             <input type="date" name="date" id="date" required>
           </label>
           <label class="field" id="time-field">
-            <span>Время</span>
+            <span data-l="time-label">Время</span>
             <select name="time" id="time">
               <option value="">Любое</option>
             </select>
           </label>
         </div>
+        <label class="field" id="comment-field" hidden>
+          <span id="comment-label">Комментарий</span>
+          <textarea name="comment" id="comment" rows="3" maxlength="300"></textarea>
+        </label>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="form__consent" id="form-consent"></p>
         <p class="form__error" id="form-error" hidden>Укажите имя и телефон.</p>
-        <button type="submit">Отправить заявку</button>
+        <button type="submit" data-l="submit">Отправить заявку</button>
         <p class="form__ok" id="form-ok" hidden role="status"></p>
       </form>
     </section>
 
     <section class="section" id="contacts" aria-labelledby="contacts-title">
       <div class="section__head">
-        <p class="eyebrow">Где мы</p>
-        <h2 id="contacts-title">Контакты</h2>
+        <p class="eyebrow" data-l="contacts-eyebrow">Где мы</p>
+        <h2 id="contacts-title" data-l="contacts-title">Контакты</h2>
       </div>
       <dl class="contacts" id="contacts-list"></dl>
       <div class="quick" id="quick-contacts"></div>
@@ -145,7 +149,7 @@
   </div>
 
   <div class="sticky" id="sticky">
-    <a class="btn" href="#booking">Записаться</a>
+    <a class="btn" href="#booking" data-l="bookCta">Записаться</a>
     <a class="btn btn--ghost" id="sticky-call" href="#" hidden>Позвонить</a>
   </div>
 
@@ -159,6 +163,12 @@
       document.documentElement.classList.add("js");
       var $ = function (id) { return document.getElementById(id); };
       var setText = function (el, value) { el.textContent = value == null ? "" : String(value); };
+      var labels = S.labels || {};
+      var lab = function (key, def) { return labels[key] != null ? labels[key] : def; };
+      document.querySelectorAll("[data-l]").forEach(function (e) {
+        var v = labels[e.getAttribute("data-l")];
+        if (v != null) setText(e, v);
+      });
 
       // --- Общие данные ---
       var brand = S.brand || "Название";
@@ -166,7 +176,10 @@
       var meta = document.querySelector('meta[name="description"]');
       if (meta && S.description) meta.setAttribute("content", S.description);
       if (S.accent) document.documentElement.style.setProperty("--accent", S.accent);
-      if (S.demo) $("demo-banner").hidden = false;
+      if (S.demo) {
+        if (S.demoText) setText($("demo-banner"), S.demoText);
+        $("demo-banner").hidden = false;
+      }
       if (S.decoration === "pole") $("pole3d").hidden = false;
 
       setText($("logo"), brand);
@@ -289,7 +302,7 @@
           } else {
             setText(pic, String(m.name || "?").charAt(0));
           }
-          var go = el("a", "btn btn--ghost", "Записаться");
+          var go = el("a", "btn btn--ghost", lab("bookCta", "Записаться"));
           go.href = "#booking";
           go.addEventListener("click", function () { var sel = $("master"); if (sel) sel.value = m.name; });
           card.appendChild(pic);
@@ -394,13 +407,14 @@
         box.appendChild(a);
       }
       var heroBox = $("quick-hero");
-      addBtn(heroBox, "Записаться", "#booking", false, false);
+      addBtn(heroBox, lab("bookCta", "Записаться"), "#booking", false, false);
       if (tel) addBtn(heroBox, "Позвонить", tel, true, false);
 
       var contactsBox = $("quick-contacts");
       if (tel) addBtn(contactsBox, "Позвонить", tel, true, false);
       if (tg) addBtn(contactsBox, "Telegram", tg, true, true);
       if (wa) addBtn(contactsBox, "WhatsApp", wa, true, true);
+      if (S.vk && /^https?:\/\//.test(S.vk)) addBtn(contactsBox, "ВКонтакте", String(S.vk), true, true);
       if (route) addBtn(contactsBox, "Маршрут", route, true, true);
       if (!contactsBox.children.length) contactsBox.hidden = true;
 
@@ -450,6 +464,12 @@
         $("master-field").hidden = false;
       }
 
+      if (S.comment) {
+        setText($("comment-label"), S.comment.label || "Комментарий");
+        if (S.comment.placeholder) $("comment").placeholder = S.comment.placeholder;
+        $("comment-field").hidden = false;
+      }
+
       var dateInput = $("date");
       var today = new Date();
       dateInput.min = iso(today);
@@ -483,7 +503,7 @@
         var needService = !$("service-field").hidden;
 
         if (name.length < 2 || digits.length < 10 || (needService && !service) || !date || date < dateInput.min) {
-          setText(error, "Заполните имя, телефон, услугу и дату.");
+          setText(error, lab("formError", "Заполните имя, телефон, услугу и дату."));
           error.hidden = false;
           ok.hidden = true;
           return;
@@ -502,7 +522,7 @@
         fetch(S.workerUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name: name, phone: phone, service: service, master: String(data.get("master") || ""), date: date, time: time, website: String(data.get("website") || "") })
+          body: JSON.stringify({ name: name, phone: phone, service: service, master: String(data.get("master") || ""), comment: String(data.get("comment") || ""), date: date, time: time, website: String(data.get("website") || "") })
         }).then(function (response) {
           if (!response.ok) throw new Error("Bad status " + response.status);
           ok.hidden = false;
