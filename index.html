@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <p class="demo-banner" id="demo-banner" role="note" hidden>Демо-проект: адрес, телефон и цены вымышленные</p>
+  <p class="demo-banner" id="demo-banner" role="note" hidden>Демо-проект: адрес, телефон, цены, мастера и отзывы вымышленные</p>
   <div class="pole" aria-hidden="true"></div>
 
   <header class="header" id="top">
@@ -27,6 +27,7 @@
       <p class="eyebrow" id="tagline"></p>
       <h1 id="brand"></h1>
       <p class="lead" id="lead"></p>
+      <p class="promo" id="promo" hidden></p>
       <div class="quick" id="quick-hero"></div>
       <div class="pole3d" id="pole3d" aria-hidden="true" hidden>
         <span class="pole3d__cap pole3d__cap--top"></span>
@@ -45,12 +46,28 @@
       <ul class="menu" id="menu"></ul>
     </section>
 
+    <section class="section" id="masters" aria-labelledby="masters-title" hidden>
+      <div class="section__head">
+        <p class="eyebrow">Команда</p>
+        <h2 id="masters-title">Мастера</h2>
+      </div>
+      <ul class="masters" id="masters-list"></ul>
+    </section>
+
     <section class="section" id="gallery" aria-labelledby="gallery-title" hidden>
       <div class="section__head">
         <p class="eyebrow">Работы</p>
         <h2 id="gallery-title">Фото</h2>
       </div>
       <ul class="gallery" id="gallery-list"></ul>
+    </section>
+
+    <section class="section" id="reviews" aria-labelledby="reviews-title" hidden>
+      <div class="section__head">
+        <p class="eyebrow">Гости о нас</p>
+        <h2 id="reviews-title">Отзывы</h2>
+      </div>
+      <ul class="reviews" id="reviews-list"></ul>
     </section>
 
     <section class="section" id="booking" aria-labelledby="booking-title">
@@ -72,6 +89,12 @@
           <span>Услуга</span>
           <select name="service" id="service" required>
             <option value="" disabled selected>Выберите услугу</option>
+          </select>
+        </label>
+        <label class="field" id="master-field" hidden>
+          <span>Мастер</span>
+          <select name="master" id="master">
+            <option value="">Любой мастер</option>
           </select>
         </label>
         <div class="field-row">
@@ -107,7 +130,19 @@
   <footer class="footer">
     <p id="footer-brand"></p>
     <a href="#top">Наверх</a>
+    <p class="footer__legal"><a href="privacy.html">Политика конфиденциальности</a></p>
+    <p class="footer__legal" id="footer-legal" hidden></p>
   </footer>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <img alt="">
+    <button type="button" class="lightbox__close" aria-label="Закрыть">×</button>
+  </div>
+
+  <div class="cookie" id="cookie-bar" hidden>
+    <p>Мы используем cookies для работы сайта. Оставаясь на сайте, вы соглашаетесь на их использование. <a href="privacy.html">Политика конфиденциальности</a>.</p>
+    <button type="button" id="cookie-ok">Принимаю</button>
+  </div>
 
   <div class="sticky" id="sticky">
     <a class="btn" href="#booking">Записаться</a>
@@ -221,6 +256,98 @@
         nav.insertBefore(link, nav.children[1]);
       }
 
+      // --- Акция, мастера, отзывы ---
+      if (S.promo && S.promo.title) {
+        var promo = $("promo");
+        setText(promo, S.promo.title + (S.promo.note ? " · " + S.promo.note : ""));
+        promo.hidden = false;
+      }
+      var navEl = document.querySelector(".nav");
+      var bookLink = navEl.querySelector('a[href="#booking"]');
+      function navLink(label, href) {
+        var a = document.createElement("a");
+        a.href = href;
+        setText(a, label);
+        navEl.insertBefore(a, bookLink);
+      }
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) setText(e, text);
+        return e;
+      }
+
+      if (S.masters && S.masters.length) {
+        var mlist = $("masters-list");
+        S.masters.forEach(function (m) {
+          var card = el("li", "master");
+          var pic = el("div", "master__pic");
+          if (m.photo) {
+            var im = document.createElement("img");
+            im.src = m.photo; im.alt = m.name || ""; im.loading = "lazy";
+            pic.appendChild(im);
+          } else {
+            setText(pic, String(m.name || "?").charAt(0));
+          }
+          var go = el("a", "btn btn--ghost", "Записаться");
+          go.href = "#booking";
+          go.addEventListener("click", function () { var sel = $("master"); if (sel) sel.value = m.name; });
+          card.appendChild(pic);
+          card.appendChild(el("p", "master__name", m.name));
+          if (m.role) card.appendChild(el("p", "master__role", m.role));
+          card.appendChild(go);
+          mlist.appendChild(card);
+        });
+        $("masters").hidden = false;
+        navLink("Мастера", "#masters");
+      }
+
+      if (S.reviews && S.reviews.length) {
+        var rlist = $("reviews-list");
+        S.reviews.forEach(function (r) {
+          var li = el("li", "review");
+          li.appendChild(el("p", "review__text", r.text));
+          li.appendChild(el("p", "review__name", r.name));
+          rlist.appendChild(li);
+        });
+        $("reviews").hidden = false;
+        navLink("Отзывы", "#reviews");
+      }
+
+      // --- Увеличение фото галереи ---
+      var lb = $("lightbox");
+      var lbImg = lb.querySelector("img");
+      function closeLb() { lb.hidden = true; lbImg.removeAttribute("src"); }
+      $("gallery-list").addEventListener("click", function (e) {
+        var img = e.target.closest ? e.target.closest("img") : null;
+        if (!img) return;
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lb.hidden = false;
+      });
+      lb.addEventListener("click", closeLb);
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !lb.hidden) closeLb(); });
+
+      // --- Подвал и cookies ---
+      var L = S.legal || {};
+      var legalLine = [L.owner, L.inn ? "ИНН " + L.inn : ""].filter(Boolean).join(", ");
+      if (legalLine) {
+        setText($("footer-legal"), "© " + new Date().getFullYear() + " " + legalLine);
+        $("footer-legal").hidden = false;
+      }
+      if (S.cookieBanner) {
+        var seen = false;
+        try { seen = localStorage.getItem("cookies-ok") === "1"; } catch (err) {}
+        if (!seen) {
+          var bar = $("cookie-bar");
+          bar.hidden = false;
+          $("cookie-ok").addEventListener("click", function () {
+            bar.hidden = true;
+            try { localStorage.setItem("cookies-ok", "1"); } catch (err) {}
+          });
+        }
+      }
+
       // --- Контакты ---
       var contacts = $("contacts-list");
       function addContact(label, fill) {
@@ -291,7 +418,13 @@
       var error = $("form-error");
       var ok = $("form-ok");
       var button = form.querySelector("button[type=submit]");
-      setText($("form-consent"), S.consentText || "Нажимая кнопку, вы соглашаетесь на обработку персональных данных.");
+      var consent = $("form-consent");
+      setText(consent, (S.consentText || "Нажимая кнопку, вы соглашаетесь на обработку персональных данных") + " и с ");
+      var pl = document.createElement("a");
+      pl.href = "privacy.html";
+      setText(pl, "политикой конфиденциальности");
+      consent.appendChild(pl);
+      consent.appendChild(document.createTextNode("."));
       setText(ok, S.successText || "Заявка принята. Мы перезвоним в ближайшее время.");
 
       function pad(n) { return (n < 10 ? "0" : "") + n; }
@@ -305,6 +438,17 @@
         serviceSelect.appendChild(o);
       });
       if (!(S.services && S.services.length)) $("service-field").hidden = true;
+
+      if (S.masters && S.masters.length) {
+        var masterSelect = $("master");
+        S.masters.forEach(function (m) {
+          var mo = document.createElement("option");
+          mo.value = m.name;
+          setText(mo, m.name);
+          masterSelect.appendChild(mo);
+        });
+        $("master-field").hidden = false;
+      }
 
       var dateInput = $("date");
       var today = new Date();
@@ -358,7 +502,7 @@
         fetch(S.workerUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name: name, phone: phone, service: service, date: date, time: time, website: String(data.get("website") || "") })
+          body: JSON.stringify({ name: name, phone: phone, service: service, master: String(data.get("master") || ""), date: date, time: time, website: String(data.get("website") || "") })
         }).then(function (response) {
           if (!response.ok) throw new Error("Bad status " + response.status);
           ok.hidden = false;
@@ -372,7 +516,7 @@
       });
 
       // --- Плавное появление блоков при прокрутке ---
-      var items = document.querySelectorAll(".section__head, .menu li, .gallery__item, .form, .contacts > div");
+      var items = document.querySelectorAll(".section__head, .menu li, .gallery__item, .master, .review, .form, .contacts > div");
       var show = function (el) { el.classList.add("is-in"); };
       items.forEach(function (el, i) { el.classList.add("reveal"); el.style.transitionDelay = (i % 5) * 60 + "ms"; });
       if ("IntersectionObserver" in window) {

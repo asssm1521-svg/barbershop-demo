@@ -520,3 +520,106 @@ button:hover { transform: translateY(-1px); }
 @media (prefers-reduced-motion: reduce) {
   .sticky, .btn { transition: none; }
 }
+
+/* ---------- Исправление: атрибут hidden всегда скрывает элемент ---------- */
+[hidden] { display: none !important; }
+
+/* ---------- Акция ---------- */
+.promo {
+  display: inline-block;
+  margin: 1.5rem 0 0;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.promo + .quick { margin-top: 1.1rem; }
+
+/* ---------- Мастера ---------- */
+.masters {
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+  gap: 1.5rem 1.1rem;
+}
+.master__pic {
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--line);
+  color: var(--accent);
+  font-family: "Cormorant Infant", Georgia, serif;
+  font-size: 4.5rem;
+}
+.master__pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.master__name { margin: 0.9rem 0 0; font-weight: 600; }
+.master__role { margin: 0.15rem 0 0.9rem; color: var(--muted); font-size: 0.9rem; }
+.master .btn { padding: 0.65rem 1rem; }
+
+/* ---------- Отзывы ---------- */
+.reviews { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; gap: 1.5rem; }
+.review { padding-left: 1.1rem; border-left: 2px solid var(--accent); }
+.review__text { margin: 0; }
+.review__name { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* ---------- Увеличение фото ---------- */
+.gallery__item img { cursor: zoom-in; }
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.92);
+  cursor: zoom-out;
+}
+.lightbox img { max-width: 92vw; max-height: 88vh; object-fit: contain; }
+.lightbox__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  margin: 0;
+  padding: 0.2rem 0.7rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+/* ---------- Подвал и cookies ---------- */
+.footer { flex-wrap: wrap; }
+.footer__legal { flex-basis: 100%; margin: 0; font-size: 0.8rem; letter-spacing: 0; }
+.cookie {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: 0.9rem 1rem;
+  background: #1a1816;
+  border: 1px solid var(--line);
+  font-size: 0.85rem;
+}
+.cookie p { margin: 0; color: var(--muted); }
+.cookie button { margin: 0; flex: none; padding: 0.7rem 1rem; }
+@media (max-width: 640px) {
+  .cookie { bottom: 4.9rem; flex-direction: column; align-items: stretch; }
+  .cookie button { width: 100%; }
+}
+
+/* ---------- Страница политики ---------- */
+.legal-page h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; }
+.legal-page h2 { font-size: 1.5rem; margin-top: 2rem; }
+.legal-page p, .legal-page li { color: var(--muted); }
